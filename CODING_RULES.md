@@ -1,6 +1,6 @@
 # Coding rules: code a human can fix in a live outage
 
-Version 1, 29 December 2026. Applies to every repository, every Claude session and every person who writes code here.
+Version 1.1, 30 December 2026 (adds section 8, MCP server and AI links). Applies to every repository, every Claude session and every person who writes code here.
 
 ## Why these rules exist
 
@@ -64,6 +64,14 @@ AI tools make it fast to produce code that nobody on the team understands. That 
 
 Plain English, no em or en dashes, "and" spelled out instead of the ampersand symbol, numbered lists and prose over bullet fragments.
 
+## 8. MCP server and AI links
+
+1. Every runnable app ships a read only MCP server in `mcp/`, built with the official MCP SDK for the repo's language, with tests, a CI workflow and a root `.mcp.json` so agents can connect to it.
+2. Every repository has an `AGENTS.md`, the entry point for AI agents, and an `llms.txt`, the docs index AI tools read. Update both in the same pull request when docs, APIs or commands move.
+3. A feature that adds data or an action people use adds or updates an MCP tool in the same pull request, with a test.
+4. MCP tools are read only by default. A write tool uses the app's own auth, is off unless an environment flag turns it on, and never moves money, sends messages outside the company or deletes data.
+5. The MCP server calls the app through its normal API or code paths, so the app's permissions apply. It reads configuration only from environment variables, refuses plain http except on localhost, and never logs tokens or personal information.
+
 ## Pull request checklist
 
 Copy into every pull request description:
@@ -76,5 +84,6 @@ External APIs: (each one checked against docs or a real response, with link) / n
 Runbook: updated / not needed because ...
 Rollback: (how to undo this in production)
 Verify: (paste last lines of the verify or test run)
+MCP and AI links: (tool added or updated, AGENTS.md and llms.txt current) / not needed because ...
 Hand-off: (what is left, if anything)
 ```
