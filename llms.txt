@@ -1,0 +1,15 @@
+# Fintech application
+
+> A single React draft of a personal finance dashboard (FinTrack) using mock data.
+
+One React and TypeScript draft file of a personal finance dashboard called FinTrack, with mock data. There is no package.json, build or tests yet.
+
+## Docs
+
+- [README.md](README.md)
+- [CAsh code FINAL.ts](CAsh%20code%20FINAL.ts)
+- [AGENTS.md](AGENTS.md): how AI agents work in this repository, and the rule that every app ships with an MCP server
+
+## MCP server
+
+None yet. It arrives with the first runnable app code, as AGENTS.md says.
